@@ -40,6 +40,12 @@ La asignación de accesos se realiza mediante la pertenencia a grupos, en lugar 
 
 Las OUs y los grupos tienen funciones diferentes: mover una cuenta de OU no concede ni revoca automáticamente los permisos asociados a los grupos de seguridad.
 
+Los scripts de cada fase están en la carpeta [`scripts/`](scripts/). Requieren el módulo ActiveDirectory y las OUs y grupos descritos arriba:
+
+- [`01-Joiner.ps1`](scripts/01-Joiner.ps1): alta de la identidad.
+- [`02-Mover.ps1`](scripts/02-Mover.ps1): cambio de puesto.
+- [`03-Leaver.ps1`](scripts/03-Leaver.ps1): baja.
+
 ### 3. Fases de implementación
 
 ## Fase 1: Joiner — Alta y aprovisionamiento de identidad 
