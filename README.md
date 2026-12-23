@@ -1,5 +1,12 @@
 # Lab_03: Ciclo de vida (JML) - Mariscos Recio y Rosario Parrales
 
+## Resumen
+
+- **Problema:** Los empleados acumulaban permisos al cambiar de puesto y podían conservarlos al marcharse.
+- **Solución:** Alta, cambio de puesto y baja con PowerShell en Active Directory, con accesos asignados por grupos y sincronización con Microsoft Entra ID.
+- **Resultado:** El usuario de prueba cambió de grupo al cambiar de puesto. Tras la baja, su cuenta quedó deshabilitada en Active Directory y en Entra ID.
+- **Límites:** Los scripts sirven para un solo usuario de ejemplo y no revocan las sesiones que ya estaban abiertas.
+
 ### 1. Descripción del proyecto
 En el marco de la modernización corporativa de Mariscos Recio S.L., la dirección ejecutiva encabezada por Antonio Recio (Mayorista no limpia pescado) decide que la gestión del personal ya no puede depender de procedimientos improvisados, cambios de puesto sin control ni despidos comunicados a viva voz.
 
@@ -175,7 +182,7 @@ Resultado esperado: la cuenta de origen queda deshabilitada y se retiran los acc
 1. **Gobernanza de Identidades Híbridas:** Despliegue y configuración del conector Microsoft Entra Connect, controlando el filtrado de Unidades Organizativas (OUs) autoritativas y forzando ciclos de sincronización delta mediante PowerShell.
 2. **Implementación Estricta de RBAC:** Desacoplamiento entre la estructura jerárquica del directorio (OUs para categorización y políticas) y los grupos de seguridad globales para asignación granular de privilegios.
 3. **Mitigación Activa de Privilege Creep:** Demostración práctica de cómo un proceso de movilidad interna (Mover) debe incluir la revocación inmediata de pertenencia a grupos departamentales anteriores.
-4. **Postura Zero Trust en Procesos de Salida (Leaver):** Aislamiento en OU de cuarentena, revocación completa de membresías y bloqueo de credenciales sincronizado inmediatamente con la nube para neutralizar el riesgo de cuentas huérfanas (*dormant accounts*).
+4. **Postura Zero Trust en Procesos de Salida (Leaver):** Traslado a la OU de bajas, retirada del grupo departamental y cuenta deshabilitada en AD DS y, tras la sincronización, en Microsoft Entra ID. El procedimiento no revoca las sesiones ya abiertas.
 
 ## 5. Posibles mejoras futuras
 
@@ -184,7 +191,7 @@ Resultado esperado: la cuenta de origen queda deshabilitada y se retiran los acc
 - Añadir validaciones previas y posteriores para detectar cuentas inexistentes, grupos incorrectos o estados inconsistentes.
 - Implementar registro estructurado de operaciones y manejo de errores.
 - Ampliar la gestión de membresías para contemplar grupos adicionales y excepciones documentadas.
-- Verificar la propagación de los cambios en Microsoft Entra ID y estudiar la revocación de sesiones cuando proceda.
+- Medir cuánto tarda la baja en llegar a Microsoft Entra ID y añadir la revocación de las sesiones abiertas.
 - Explorar Microsoft Graph PowerShell para automatizar comprobaciones adicionales en la nube.
 
 El objetivo final es evolucionar desde la ejecución de comandos individuales hacia un procedimiento JML reproducible, verificable y preparado para ampliarse con nuevas capacidades de automatización IAM. 
